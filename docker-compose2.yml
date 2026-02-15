@@ -1,0 +1,28 @@
+version: '3.8'
+services:
+  user_service:
+    build: ./user
+    ports:
+      - "8001:8001"
+    environment:
+      # Use the internal port 9093 defined in Compose 1
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9093
+      DATABASE_URL: postgresql://postgres:dayyeh123@db_users:5432/library_db
+    networks:
+      - shared-net
+
+  buser_service:
+    build: ./Buser
+    ports:
+      - "8000:8000"
+    environment:
+      # Use the internal port 9093 defined in Compose 1
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9093
+      DATABASE_URL: postgresql://postgres:dayyeh123@db_books:5432/library_db
+    networks:
+      - shared-net
+
+networks:
+  shared-net:
+    external: true
+    name: shared-library-net
